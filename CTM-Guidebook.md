@@ -1,0 +1,341 @@
+The picture below shows all possible configuration elements for CTM:
+![CTM_Description](assets/images/CTM_Description.jpg)
+
+## 1. Requirements
+
+You can have your requirements as issues in one of the following tools
+* [JIRA](https://www.atlassian.com/software/jira)
+* [GitHub (incl. Enterprise Version)](https://github.com/)
+
+## 2. Tracing Methods
+
+CTM provides two ways for connecting requirements with the test code. Either via [parsing your sourcecode for annotated/commented](#code-annotations) tests (language dependent) or via a `json` [requirement mapping file](#requirement-mapping-file) (not language dependent)
+
+### Code Annotations
+
+You can use a comment directly in your test code to connect it with specific requirements using the syntax below:
+
+  ```// Trace(<RequirementSystem>:<RequirementId>, <RequirementSystem>:<RequirementId>, ...)```  
+
+**Example:**  
+  Mapping requirement `13` from Jira project `MYPROJECT` and issue no. `42` from GitHub repository `myOrg/myRepo` to the following (Python) test method
+  ```
+     // Trace(Jira:MYPROJECT-13, GitHub:myOrg/myRepo#42)
+     def test_isupper(self):
+        // Test something meaningful here
+  ```  
+
+**Supported languages:** 
+
+* **Java**: [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/javaParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedJavaTest.java)
+* **JavaScript:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/jsParser.go)
+* **Python:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/pythonParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedPythonTest.py)
+
+If you miss your language of choise, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own (we're welcoming pull-requests :wink:)
+
+**Configuration setting:**  
+In order to use code annotations, use the ```sourcecode``` setting in the [CTM configuration](#4-configuration-file)
+
+
+### Requirement Mapping File
+
+A `json` file containing a list of tests and the requirements they are traced to. A `json` entry consists of the following elements:
+
+* `source_reference`: The full name of the test class or method
+
+   **Example:**  
+    * Tracing the entire test class
+
+    ```json
+    "source_reference": "myOrg.myRepo.myBigTest"
+    ```
+
+    * Tracing a single test method (test methods always have to end with **empty brackets** `()`)  
+  	```json
+    "source_reference": "myOrg.myRepo.myBigTest.myTestMethod()
+    ```  
+  
+* `github_keys`: A list of GitHub issues (requirements) that are mapped to the test
+
+  **Example:**  
+  ```json
+   "github_keys": [
+        "myOrg/myRepo#42",
+        "myOrg/myRepo#43"
+   ]
+  ```
+
+* `jira_keys`: A list of JIRA issues (requirements) that are mapped to the test
+
+  **Example:**  
+  ```json
+   "jira_keys": [
+        "MYJIRAPROJECT-1",
+        "MYJIRAPROJECT-1"
+   ]
+  ```
+
+* `filelocation` **(optional)**: If provided the CTM will add links to the test source code into the `HTML` and `json` output reports
+
+  **Example:**  
+  ```json
+    "filelocation": {
+	"git": {
+          "organization": "myOrg",
+          "repository": "mySourcecodeRepo",
+          "branch": "master"
+        },
+        "relativePath": "./myOrg/mySourcecodeRepo/myBigTest.java"
+    }
+  ```
+
+See a complete [json requirement mapping file example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/requirementMappingExamples/requirementMappingJavaExample.json).
+
+**Configuration setting:**  
+In order to use a requirement mapping file, use the ```mapping``` setting in the [CTM configuration](#4-configuration-file)
+
+## 3. Types of Test Results
+
+CTM can connect only certain type of test results to your tests and requirements.  
+Supported types:
+
+- [xunit](https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd)          
+
+Tell us what other types of test results are relevant for your project!
+
+**Configuration setting:**  
+In order to set the local path to your test result, use the `testReport` setting in the [CTM configuration](#4-configuration-file)
+
+## 4. Configuration File
+
+The `json` file that configures CTM. The following `json` elements are allowed:
+
+- `github`: In order to point to the right (Enterprise) GitHub, CTM needs the GitHub base URL.  
+
+  **Example:**  
+  ```json
+  "github": {
+    "base_url": "https://github.com",
+    "access_token": "<YOUR_GITHUB_ACCESSTOKEN>",
+    "createLinksInBacklogItems": true
+  }
+  ```
+  - `base_url` The base URL of your Enterprise GitHub instance or the public GitHub base URL
+  - `access_token` (**optional**) Only required in case you want to use a
+  [traceability repository](#9-traceability-repository).  
+The access token is used to create a GitHub release for each configured [delivery](#5-delivery-mapping-file-optional). The scope of the access token must be (at least) ```repo```.
+
+  - `createLinksInBacklogItems` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
+If set to `true` CTM will add a comment to the GitHub issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)  
+Ensure to also set the field ```access_token``` if you set ```createLinksInBacklogItems``` to ```true```
+
+- `jira`: In order to point to your JIRA project, CTM needs the JIRA base URL. 
+
+  **Example:**  
+  ```json
+  "jira": {
+    "base_url": "https://myjira.myCompany.org",
+    "basicAuth": {
+            "user": "myJiraUser",
+            "password": "myJiraPassword"
+    },
+    "createLinksInBacklogItems": true
+  }
+  ```
+
+  - `base_url` The base URL of your JIRA instance
+  - `basicAuth` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
+The credentials are used to add a comment to the JIRA issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)
+
+  - `createLinksInBacklogItems` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
+If set to `true` CTM will add a comment to the JIRA issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)  
+Ensure to also set the field ```basicAuth``` if you set ```createLinksInBacklogItems``` to ```true```
+
+
+- `workDir`: A place where CTM will store its work
+
+  **Example:** 
+
+  ```json  
+  "workDir": "/tmp/ctm_workdir"
+  ```
+
+- `outputDir`: Location were CTM will write its `HTML` and `json` report files to.
+
+  **Example:** 
+  ```json  
+  "outputDir": "/tmp/ctm"
+  ```
+
+- `log`: CTM logging level.  
+
+  **Example:** 
+  ```json  
+  "log": {
+    "level": "INFO"
+  }
+  ```
+  **Possible values:** ```INFO```, ```WARNING```, ```ERROR```, ```FATAL```
+
+- `mapping`: (**optional**) The ```json``` [requirement mapping file](#requirement-mapping-file) that maps tests to requirements.  
+
+  **Example:** 
+  ```json 
+  "mapping": {
+    "local": "/tmp/mapping.json"
+  }
+  ```
+
+  :exclamation: Use either the `mapping` or `sourcecode` element in your configuration file, not both.
+
+- `sourcecode`: (**optional**) Use this element if you want to use [code annotations](#code-annotations) for mapping tests to requirements. Multiple source code locations can be given. 
+
+  **Example:** 
+  ```json
+  "sourcecode": [{
+    "git": {
+      "organization": "myOrg",
+      "repository": "myRepo",
+      "branch": "master"
+    },
+    "local": "/tmp/src/",
+    "language": "java"
+  }]
+  ```
+
+  - `language` Either `java`, `javascript` or `python`
+  - `local` (**optional**) Local path to your sourcecode. Either `local` or `git` must be given.  
+  If `local` and `git` are given, CTM will clone the sourcecode into the location given at `local`
+  - `git` (**optional**) GitHub repository that stores your sourcecode. Either `local` or `git` must be given.  
+  If `local` and `git` are given, CTM will clone the sourcecode into the location given at `local`
+
+  :exclamation: Use either the `mapping` or `sourcecode` element in your configuration file, not both.
+
+- `testReport`: Location (and corresponding type) of your [test results](#3-types-of-test-results). Multiple locations can be given. 
+
+  **Example:** 
+  ```json
+  "testReport": [ {
+    "type": "xunit-xml",
+    "local": "/tmp/surefire-reports"
+  } ]   
+  ```
+
+  - `type` Currently only `xunit-xml` is supported
+  - `local` Local path to your test results
+
+- `traceabilityRepo`: (**optional**) GitHub repository ([traceability repository](#9-traceability-repository)) to store a continuous trace of your automated test metrics.   
+
+  ```json  
+  "traceabilityRepo": {
+    "git": {
+      "organization": "myOrg",
+      "repository": "myRepo",
+      "branch": "master"
+    }
+  }
+  ```
+
+
+***
+
+Below you can find examples of complete configuration files:
+
+* [Requirement mapping file configuration](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/configurationExamples/requirementMappingConfiguration.json): Reporting on all requirements listed in the `json` [requirement mapping file](#requirement-mapping-file).
+* [Code annotations configuration](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/configurationExamples/codeAnnotationsConfiguration.json): Reporting on all requirements annotated in a `Java` [source code](#code-annotations).
+
+
+## 5. Delivery Mapping File (**Optional**)
+
+You can select the requirements that are relevant for a certain delivery of your product and create a [Delivery Traceability Report](#8-delivery-traceability-report-optional) just for them. 
+
+* `program`: The name of your product.
+
+  **Example:** 
+```json 
+  "program": "My program name"
+```
+
+* `delivery`: The name of the delivery.
+
+  **Example:** 
+```json 
+  "delivery": "1.0.0"
+```
+
+*  `jira_keys`: A list of the delivery requirements maintained in JIRA.  
+
+    **Example:** 
+```json 
+  "jira_keys": [ 
+	"MYJIRAPROJECT-1", 
+   	"MYJIRAPROJECT-2", 
+    "MYJIRAPROJECT-3" 
+  ] 
+```
+
+* `github_keys`: A list of new requirements maintained in GitHub.
+
+  **Example:** 
+```json 
+  "github_keys": [ 
+      "myOrg/mySourcecodeRepo#42", 
+      "myOrg/mySourcecodeRepo#43"
+  ]
+```
+
+Have a look at an [example of a delivery mapping file](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/deliveryMappingExamples/deliveryMappingExample.json) to get started.
+
+:exclamation: You can choose not to create a separate delivery mapping file but rather pass its values directly as parameters as described [below](#6-parameters).
+
+## 6. Parameters
+
+The following command line paratemers can be pass to CTM.
+Some of the parameters specifiy configuration values which can also be set in the [configuration file](#4-configuration-file). In case a parameter is given via the command line and the [configuration file](#4-configuration-file) the value from the command line will overrule the value from the [configuration file](#4-configuration-file). 
+
+ * ```-c <PATH_TO_CONFIG>```: Path to your local [configuration file](#4-configuration-file)  
+
+     __Example:__ ```-c /tmp/myConfig.json```
+
+* ```-df <YOUR_DELIVERY_JSON_FILE>``` (**optional**): Path to your local [delivery mapping file](#5-delivery-mapping-file-optional).
+
+     __Example:__ ```-df /tmp/delivery.json```     
+
+- ```-sp <YOUR_PROGRAM_NAME>``` (**optional**): The name of your program.  
+  This value corresponds to the parameter `program` in the [delivery mapping file](#5-delivery-mapping-file-optional)   
+
+   __Example:__ ```-sp My_Product``` 
+
+- ```-sd <YOUR_DELIVERY_NAME_OR_VERSION>``` (**optional**): The name of the delivery.   
+  This value corresponds to the parameter `delivery` in the [delivery mapping file](#5-delivery-mapping-file-optional)
+
+   __Example:__ ```-sd 1.2.0```
+
+- ```-bi <COMMA_SEPERATED_LIST_OF_REQUIREMENTS>``` (**optional**): List of requirements that are relevant for a certain delivery of your product.  
+  This value corresponds to the parameter `github_keys` and `jira_keys` in the [delivery mapping file](#5-delivery-mapping-file-optional)
+
+  **Format**: `\<RequirementSystem\>#\<RequirementId\>`  
+
+  __Example:__ ```-bi GitHub:myOrg/myRepo#5, Jira:MYPROJECT-42```   
+
+## 7. Overall Traceability Report 
+
+CTM creates a report which shows the test status of all requirements that have been [annotated in the source code](#code-annotations) or mapped in the the [requirement mapping file](#requirement-mapping-file). The report is generated in two formats `json` and `HTML` and stored in the `outputDir` defined in the [configuration file](#4-configuration-file).  
+The report files are named:
+  * ```ctm_report_all.html```
+  * ```ctm_report_all.json```
+
+This report helps you understand what the impact of failing tests is on your business requirements as well as what areas of your functionality requires more testing. 
+
+## 8. Delivery Traceability Report (**optional**)
+
+In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, it additionally creates a report which shows the test status of the selected requirements that have been [annotated in the source code](#code-annotations) or mapped in the the [requirement mapping file]#requirement-mapping-file). This report is generated in two formats `json`and `HTML` and stored in the `outputDir` defined in the [configuration file](#4-configuration-file).  
+The report files are named:
+- ```ctm_report_<delivery>.html```
+- ```ctm_report_<delivery>.json```
+
+*```<delivery>``` is taken from the corresponding value in the [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters)*  
+
+This report provides transparency on the amount and type of automated checks being provided for your new business requirements and aids in identifying possible gaps.
+
+## 9. Traceability Repository
