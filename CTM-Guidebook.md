@@ -4,7 +4,7 @@ The picture below shows all possible configuration elements for CTM:
 ## 1. Requirements
 
 You can have your requirements as issues in one of the following tools
-* [JIRA](https://www.atlassian.com/software/jira)
+* [Atlassian JIRA](https://www.atlassian.com/software/jira)
 * [GitHub (incl. Enterprise Version)](https://github.com/)
 
 ## 2. Tracing Methods
