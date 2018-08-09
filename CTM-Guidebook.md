@@ -354,7 +354,7 @@ The report files are named:
                 "test_fullname": "simple.TestStringMethods.test_upper",
                 "test_name": "test_upper",
                 "test_class": "simple.TestStringMethods",
-                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
                 "passed": true,
                 "skipped": false
             },
@@ -362,7 +362,7 @@ The report files are named:
                 "test_fullname": "simple.TestStringMethods.test_isupper",
                 "test_name": "test_isupper",
                 "test_class": "simple.TestStringMethods",
-                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
                 "passed": true,
                 "skipped": false
             },
@@ -370,7 +370,7 @@ The report files are named:
                 "test_fullname": "simple.TestStringMethods.test_split",
                 "test_name": "test_split",
                 "test_class": "simple.TestStringMethods",
-                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
                 "passed": true,
                 "skipped": false
             }
@@ -389,6 +389,46 @@ The report files are named:
 - ```ctm_report_<delivery>.json```
 
 *```<delivery>``` is taken from the corresponding value in the [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters)*  
+
+**Example:**
+  * ctm_report_1.42.0.html
+
+![ctm_report_delivery.html](assets/images/ctm_report_delivery_html.png)
+
+  * ctm_report_1.42.0.json
+```
+{
+    "MYPROJECT-1": {
+        "link": "https://myjira.myCompany.org/browse/MYPROJECT-1",
+        "test_cases": [
+            {
+                "test_fullname": "simple.TestStringMethods.test_upper",
+                "test_name": "test_upper",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            },
+            {
+                "test_fullname": "simple.TestStringMethods.test_isupper",
+                "test_name": "test_isupper",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            },
+            {
+                "test_fullname": "simple.TestStringMethods.test_split",
+                "test_name": "test_split",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            }
+        ]
+    }
+}
+```
 
 This report provides transparency on the amount and type of automated checks being provided for your new business requirements and aids in identifying possible gaps.
 
