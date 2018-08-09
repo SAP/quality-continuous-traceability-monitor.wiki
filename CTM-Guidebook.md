@@ -32,7 +32,7 @@ You can use a comment directly in your test code to connect it with specific req
 * **JavaScript:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/jsParser.go)
 * **Python:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/pythonParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedPythonTest.py)
 
-If you miss your language of choise, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own (we're welcoming pull-requests :wink:)
+If you miss your language of choise, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own ([we're welcoming pull-requests](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/CONTRIBUTING.md) :wink:)
 
 **Configuration setting:**  
 In order to use code annotations, use the ```sourcecode``` setting in the [CTM configuration](#4-configuration-file)
