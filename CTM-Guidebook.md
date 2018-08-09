@@ -326,6 +326,59 @@ The report files are named:
   * ```ctm_report_all.html```
   * ```ctm_report_all.json```
 
+**Example:**
+  * ctm_report_all.html
+
+![ctm_report_all.html](assets/images/ctm_report_all_html.png)
+
+  * ctm_report_all.json
+```
+{
+    "myorg/myRepo#1": {
+        "link": "https://github.com/myorg/myRepo/issues/1",
+        "test_cases": [
+            {
+                "test_fullname": "simple.TestStringMethods.test_isupper",
+                "test_name": "test_isupper",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            }
+        ]
+    },
+    "MYPROJECT-1": {
+        "link": "https://myjira.myCompany.org/browse/MYPROJECT-1",
+        "test_cases": [
+            {
+                "test_fullname": "simple.TestStringMethods.test_upper",
+                "test_name": "test_upper",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            },
+            {
+                "test_fullname": "simple.TestStringMethods.test_isupper",
+                "test_name": "test_isupper",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            },
+            {
+                "test_fullname": "simple.TestStringMethods.test_split",
+                "test_name": "test_split",
+                "test_class": "simple.TestStringMethods",
+                "test_source": "https://github.com/myOrg/myRepo/pythonTest/blob/master/simple.py",
+                "passed": true,
+                "skipped": false
+            }
+        ]
+    }
+}
+```
+
 This report helps you understand what the impact of failing tests is on your business requirements as well as what areas of your functionality requires more testing. 
 
 ## 8. Delivery Traceability Report (**optional**)
