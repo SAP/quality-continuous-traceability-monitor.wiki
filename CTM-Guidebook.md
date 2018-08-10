@@ -434,14 +434,25 @@ This report provides transparency on the amount and type of automated checks bei
 
 ## 9. Traceability Repository
 
-**Motivation**
+### Motivation
 The traceability repository allows you to continuously monitor the health of your product's requirements.  
-Test results often misses a link to the project's requirements so that it's often cumbersome to understand which requirement is affected by a broken test.   
+Test results often miss a link to the project's requirements so that it's often cumbersome to understand which requirement is affected by a broken test.   
 Adding CTM to your Continuous Delivery pipeline will give the complete team an always up to date view on the quality status of your project's requirements, as CTM will constantly commit your automated test results into the traceability repository.
 ![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
 
-In addition, CTM can be [configured](#4-configuration-file) to add a link between the requirement and the automated test status in the traceability repository.
-
-**Requirements**
+### Requirements
   * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
   * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
+
+### Linking the requirement to its automated test status
+If you use one of the [supported tools](#1-requirements) to store your requirements in, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
+
+**JIRA**  
+![ctm_report_delivery.html](assets/images/ctm_tr_comment_jira.png)
+
+**GitHub**  
+![ctm_report_delivery.html](assets/images/ctm_tr_comment_github.png)
+
+Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
+
+Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is is used to track which requirements have already be link. In case this file get's lost (e.g. because you deleted the `workDir`, CTM will add a new link to the requirement, regardless of this will result in a doublicate or not.
