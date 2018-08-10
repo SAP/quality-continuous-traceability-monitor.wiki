@@ -445,6 +445,12 @@ Adding CTM to your Continuous Delivery pipeline will give the complete team an a
   * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
   * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
 
+### Requirements Status
+![ctm_report_delivery.html](assets/images/ctm_tr_req_detail.png)
+
+### Delivery Status
+![ctm_report_delivery.html](assets/images/ctm_tr_delivery_detail.png)
+
 ### Linking the requirement to its automated test status
 If you use one of the [supported tools](#1-requirements) to store your requirements in, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
 This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
