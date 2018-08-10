@@ -437,6 +437,7 @@ This report provides transparency on the amount and type of automated checks bei
 ### Motivation
 The traceability repository allows you to continuously monitor the health of your product's requirements.  
 Test results often miss a link to the project's requirements so that it's often cumbersome to understand which requirement is affected by a broken test.   
+
 Adding CTM to your Continuous Delivery pipeline will give the complete team an always up to date view on the quality status of your project's requirements, as CTM will constantly commit your automated test results into the traceability repository.
 ![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
 
