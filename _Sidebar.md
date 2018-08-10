@@ -9,7 +9,9 @@
 
 ### CTM Guidebook
  1. [Requirements](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#1-requirements)
- 2. [Tracing Methods](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#2-tracing-methods)
+ 2. [Tracing Methods](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#2-tracing-methods)  
+    2.1 [Source Code Annotations](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#code-annotations)  
+    2.2 [Requirment Mapping File](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#requirement-mapping-file)
  3. [Types of Test Results](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#3-types-of-test-results)
  4. [Configuration File](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#4-configuration-file)
  5. [Delivery File Mapping](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#5-delivery-mapping-file-optional)
