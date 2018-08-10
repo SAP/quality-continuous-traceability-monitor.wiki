@@ -433,3 +433,7 @@ The report files are named:
 This report provides transparency on the amount and type of automated checks being provided for your new business requirements and aids in identifying possible gaps.
 
 ## 9. Traceability Repository
+
+**Requirements**
+  * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
+  * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
