@@ -434,6 +434,14 @@ This report provides transparency on the amount and type of automated checks bei
 
 ## 9. Traceability Repository
 
+**Motivation**
+The traceability repository allows you to continuously monitor the health of your product's requirements.  
+Test results often misses a link to the project's requirements so that it's often cumbersome to understand which requirement is affected by a broken test.   
+Adding CTM to your Continuous Delivery pipeline will give the complete team an always up to date view on the quality status of your project's requirements, as CTM will constantly commit your automated test results into the traceability repository.
+![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
+
+In addition, CTM can be [configured](#4-configuration-file) to add a link between the requirement and the automated test status in the traceability repository.
+
 **Requirements**
   * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
   * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
