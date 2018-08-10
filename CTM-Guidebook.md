@@ -127,7 +127,7 @@ The `json` file that configures CTM. The following `json` elements are allowed:
 The access token is used to create a GitHub release for each configured [delivery](#5-delivery-mapping-file-optional). The scope of the access token must be (at least) ```repo```.
 
   - `createLinksInBacklogItems` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
-If set to `true` CTM will add a comment to the GitHub issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)  
+If set to `true` CTM will add a comment to the GitHub issue (requirement) which links to the corresponding entry in the [traceability repository](#9-traceability-repository)  
 Ensure to also set the field ```access_token``` if you set ```createLinksInBacklogItems``` to ```true```
 
 - `jira`: In order to point to your JIRA project, CTM needs the JIRA base URL. 
@@ -146,7 +146,7 @@ Ensure to also set the field ```access_token``` if you set ```createLinksInBackl
 
   - `base_url` The base URL of your JIRA instance
   - `basicAuth` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
-The credentials are used to add a comment to the JIRA issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)
+The credentials are used to add a comment to the JIRA issue (requirement) which links to the corresponding entry in the [traceability repository](#9-traceability-repository)
 
   - `createLinksInBacklogItems` (**optional**) Only required in case you want to use a [traceability repository](#9-traceability-repository).  
 If set to `true` CTM will add a comment to the JIRA issue (requirement) which links to the corresponsing entry in the [traceability repository](#9-traceability-repository)  
@@ -446,12 +446,7 @@ Adding CTM to your Continuous Delivery pipeline will give the complete team an a
 
 ### Linking the requirement to its automated test status
 If you use one of the [supported tools](#1-requirements) to store your requirements in, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
-
-**JIRA**  
-![ctm_report_delivery.html](assets/images/ctm_tr_comment_jira.png)
-
-**GitHub**  
-![ctm_report_delivery.html](assets/images/ctm_tr_comment_github.png)
+This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
 
