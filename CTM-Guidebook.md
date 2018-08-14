@@ -459,7 +459,7 @@ _Figure 9.3: In case a [delivery mapping file](#5-delivery-mapping-file-optional
 
 #### GitHub release
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_release.png)
-_Figure 9.4: In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, a [GitHub release](https://help.github.com/articles/about-releases/) is created for each delivery, containing the same information as the [delivery page](#9-trace)_
+_Figure 9.4: In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, a [GitHub release](https://help.github.com/articles/about-releases/) is created for each delivery, containing the same information as the [delivery page](#delivery-status)_
 
 
 ### Requirements
