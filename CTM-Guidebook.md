@@ -436,7 +436,7 @@ This report provides transparency on the amount and type of automated checks bei
 
 ### Motivation
 The traceability repository allows you to continuously monitor the health of your product's requirements.  
-Test results often miss a link to the project's requirements so that it's often cumbersome to understand which requirement is affected by a broken test.   
+Test results often miss a link to the project's requirements so that it's cumbersome to understand which requirement is affected by a broken test.   
 
 Adding CTM to your Continuous Delivery pipeline will give the complete team an always up to date view on the quality status of your project's requirements, as CTM will constantly commit your automated test results into the traceability repository.
 ![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
@@ -459,5 +459,8 @@ If you use one of the [supported tools](#1-requirements) to store your requireme
 This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
+
+![Traceability Repo Release View for Delivery](assets/images/ctm_tr_req_link.png)
+*Figure 9.1: Link to traceability repository added to the (GitHub located) requirement definition* 
 
 Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is is used to track which requirements have already be link. In case this file get's lost (e.g. because you deleted the `workDir`, CTM will add a new link to the requirement, regardless of this will result in a doublicate or not.
