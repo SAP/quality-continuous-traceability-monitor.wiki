@@ -440,6 +440,7 @@ Test results often miss a link to the project's requirements so that it's cumber
 
 Adding CTM to your Continuous Delivery pipeline will give the complete team an always up to date view on the quality status of your project's requirements, as CTM will constantly commit your automated test results into the traceability repository.
 ![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
+*Figure 9.1: Always up to date information on the automated test status of all product requirements* 
 
 ### Requirements
   * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
@@ -447,6 +448,8 @@ Adding CTM to your Continuous Delivery pipeline will give the complete team an a
 
 ### Requirements status
 ![Traceability Repo Requirement Details](assets/images/ctm_tr_req_detail.png)
+*Figure 9.2: A folder is created in the traceability repository for each product requirement, containing a link to the requirement, the current requirement test status, a detailed list of all automated test results belonging to the requirement and the latest automated test result files (e.g. xunit test result XMLfiles)* 
+
 
 ### Delivery status
 ![Traceability Repo Delivery Details](assets/images/ctm_tr_delivery_detail.png)
