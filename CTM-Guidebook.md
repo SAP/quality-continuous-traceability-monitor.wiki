@@ -442,11 +442,7 @@ Adding CTM to your Continuous Delivery pipeline will give the complete team an a
 ![ctm_report_delivery.html](assets/images/ctm_tr_motivation.png)
 *Figure 9.1: Always up to date information on the automated test status of all product requirements* 
 
-### Requirements
-  * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
-  * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
-
-### Requirements status
+#### Requirements status
 ![Traceability Repo Requirement Details](assets/images/ctm_tr_req_detail.png)
 _Figure 9.2: A folder is created in the traceability repository for each product requirement. The folder contains:_
   * _a link to the requirement_ 
@@ -454,7 +450,7 @@ _Figure 9.2: A folder is created in the traceability repository for each product
   * _a detailed list of all automated test results belonging to the requirement_
   * _latest automated test result files (e.g. xunit test result XML files)_  
 
-### Delivery status
+#### Delivery status
 ![Traceability Repo Delivery Details](assets/images/ctm_tr_delivery_detail.png)
 _Figure 9.3: In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, a folder is created for each delivery. The folder contains:_
   * _a link to all requirements related to the delivery_ 
@@ -463,13 +459,19 @@ _Figure 9.3: In case a [delivery mapping file](#5-delivery-mapping-file-optional
 
 #### GitHub release
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_release.png)
+_Figure 9.4: In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, a [GitHub release](https://help.github.com/articles/about-releases/) is created for each delivery, containing the same information as the [delivery page](#9-trace)_
+
+
+### Requirements
+  * An empty GitHub repository (on [GitHub](https://github.com) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
+  * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
 
 ### Linking the requirement to its automated test status
 If you use one of the [supported tools](#1-requirements) to store your requirements in, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
 This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
 
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_req_link.png)
-_Figure 9.4: (GitHub based) Requirement definition with CTM added link to traceability repository_  
+_Figure 9.5: (GitHub based) Requirement definition with CTM added link to traceability repository_  
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
 
