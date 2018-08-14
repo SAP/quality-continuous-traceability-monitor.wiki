@@ -456,6 +456,10 @@ _Figure 9.2: A folder is created in the traceability repository for each product
 
 ### Delivery status
 ![Traceability Repo Delivery Details](assets/images/ctm_tr_delivery_detail.png)
+_Figure 9.3: In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, a folder is created for each delivery. The folder contains:_
+  * _a link to all requirements related to the delivery_ 
+  * _the overall test status per requirement_
+  * _a detailed list of all automated test results per requirement_
 
 #### GitHub release
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_release.png)
@@ -465,7 +469,7 @@ If you use one of the [supported tools](#1-requirements) to store your requireme
 This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
 
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_req_link.png)
-*Figure 9.1: (GitHub based) Requirement definition with CTM added link to traceability repository* 
+_Figure 9.4: (GitHub based) Requirement definition with CTM added link to traceability repository_  
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
 
