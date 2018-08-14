@@ -448,8 +448,11 @@ Adding CTM to your Continuous Delivery pipeline will give the complete team an a
 
 ### Requirements status
 ![Traceability Repo Requirement Details](assets/images/ctm_tr_req_detail.png)
-*Figure 9.2: A folder is created in the traceability repository for each product requirement, containing a link to the requirement, the current requirement test status, a detailed list of all automated test results belonging to the requirement and the latest automated test result files (e.g. xunit test result XMLfiles)* 
-
+_Figure 9.2: A folder is created in the traceability repository for each product requirement. The folder contains:_
+  * _a link to the requirement_ 
+  * _the current overall requirement test status_
+  * _a detailed list of all automated test results belonging to the requirement_
+  * _latest automated test result files (e.g. xunit test result XML files)_  
 
 ### Delivery status
 ![Traceability Repo Delivery Details](assets/images/ctm_tr_delivery_detail.png)
