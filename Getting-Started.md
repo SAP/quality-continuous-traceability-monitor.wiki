@@ -4,8 +4,8 @@ On this page you can find some simple examples, which should give you a quick st
 If you want to deepen your CTM knowledge, please see our [CTM Guidebook](./CTM-Guidebook) on more configuration options. 
 
 ## Example conditions
-In all given examples below we use GitHub issues to define our product requirements:  
-![Requirement Definition in GitHub](assets/images/ctm_examples_GHrequirement.png)
+In all given examples below we use [GitHub](https://github.com) issues to define our product requirements:  
+![Requirement definition in GitHub](assets/images/ctm_examples_GHrequirement.png)
 See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supportted by CTM
 
 ## Code annotated requirements
