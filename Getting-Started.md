@@ -11,7 +11,7 @@ See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supp
 ## Code annotated requirement mapping
 
 1. The product's source code is written in `Java`. As our developers write automated tests for each new
-requirement they work on, they comment each test with [a traceability annotation](CTM-Guidebook#code-annotations), that assigns the corresponding test method with the requirement that it safeguards. 
+requirement they work on, they comment each test with [a traceability annotation](CTM-Guidebook#code-annotations), to assigns the corresponding test with a requirement that it safeguards. 
 ```java
 ...
     /** 
