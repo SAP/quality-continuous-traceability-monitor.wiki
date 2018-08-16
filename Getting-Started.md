@@ -8,7 +8,7 @@ If you want to deepen your CTM knowledge, please see our [CTM Guidebook](./CTM-G
 In this example we use GitHub issues to define our product requirements:  
 ![Requirement Definition in GitHub](assets/images/ctm_examples_GHrequirement.png)
 
-The product's source code is written in Java. As our developers write automated tests for each new
+The product's source code is written in `Java`. As our developers write automated tests for each new
 requirement they work on, they comment each test with [a traceability annotation](CTM-Guidebook#code-annotations), that assigns the corresponding test method with the requirement that it safeguards. 
 ```java
 ...
@@ -22,6 +22,7 @@ requirement they work on, they comment each test with [a traceability annotation
     }
 ...
 ```
+*Code example 1: Note the `// Trace(GitHub:doergn/sourcecodeRepo#1)` comment which assign this test to product requirement #1*
 
 ## Requirement mapping file
 
