@@ -8,7 +8,7 @@ In all given examples below we use [GitHub](https://github.com) issues to define
 ![Requirement definition in GitHub](assets/images/ctm_examples_GHrequirement.png)
 See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supportted by CTM
 
-## Code annotated requirements
+## Code annotated requirement mapping
 
 1. The product's source code is written in `Java`. As our developers write automated tests for each new
 requirement they work on, they comment each test with [a traceability annotation](CTM-Guidebook#code-annotations), that assigns the corresponding test method with the requirement that it safeguards. 
