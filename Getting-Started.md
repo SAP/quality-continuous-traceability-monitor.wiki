@@ -109,26 +109,26 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
       }]
     }
     ```
-    The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:  
-        - **/tmp/CTM/reports/ctm_report_all.json**   
-        ```json
-        {
-          "doergn/sourcecodeRepo#1": {
-              "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
-              "test_cases": [
-              {
-                "test_fullname": "com.mycorp.AppTest.testApp",
-                "test_name": "testApp",
-                "test_class": "com.mycorp.AppTest",
-                "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
-                "passed": true,
-                "skipped": false
-              }]
-          }
+    The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:   
+    - **/tmp/CTM/reports/ctm_report_all.json**   
+    ```json
+    {
+      "doergn/sourcecodeRepo#1": {
+        "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+        "test_cases": [
+          {
+            "test_fullname": "com.mycorp.AppTest.testApp",
+            "test_name": "testApp",
+            "test_class": "com.mycorp.AppTest",
+            "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+            "passed": true,
+            "skipped": false
+          }]
         }
-        ```
-        - **/tmp/CTM/reports/ctm_report_all.html** 
-        ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall_link.png)
+    }
+    ```  
+    - **/tmp/CTM/reports/ctm_report_all.html** 
+    ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall_link.png)
 
 ## Requirement mapping file
 
