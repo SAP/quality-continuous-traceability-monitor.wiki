@@ -2,7 +2,7 @@
 
 ### [Getting Started](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/Getting-Started)
  1. [Code annotated requirement mapping](Getting-Started#code-annotated-requirement-mapping)
- 2. Requirement mapping file
+ 2. [Requirement mapping file](Getting-Started#requirement-mapping-file)
  3. Using multiple source code repositories
  4. Using the traceability repository
  5. Adding traceability repository links to requirements
