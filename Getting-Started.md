@@ -44,7 +44,7 @@ Note the `// Trace(GitHub:doergn/sourcecodeRepo#1)` comment which assign this te
     "local": "/home/doergn/sourcecodeRepo",
     "language": "java"
   }],
-  "testReport": [ {
+  "testReport": [{
     "type": "xunit-xml",
     "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
   }]
@@ -86,6 +86,43 @@ I0817 10:20:56.925312    7759 performance.go:13] Create HTML and JSON reports to
 
 
 ## Requirement mapping file
+
+What if the product's source code is not written in any of the [supported languages](CTM-Guidebook#code-annotations)? Also some teams don't want/can't add comments to their automated tests. In this case you can pass a [requirement mapping file](CTM-Guidebook#requirement-mapping-file) to CTM. The [requirement mapping file](CTM-Guidebook#requirement-mapping-file) is a `json` file which maintains the relations between product requirement and automated test.
+
+1. Let's create a [requirement mapping file](CTM-Guidebook#requirement-mapping-file) and save it as `r_mapping.json`. The content of the file would be:
+```json
+[
+  {
+    "source_reference": "com.mycorp.AppTest.testApp()",
+    "github_keys": [
+      "doergn/sourcecodeRepo#1"
+    ]
+  }
+]
+```
+Note the brackets `()` after `com.mycorp.AppTest.testApp` which indicates `testApp` is a method/function.
+
+2. The corresponding CTM configuration file (which we save as `myCTMconfig.json`) will have the following content:  
+```json
+{
+  "github": {
+    "base_url": "https://github.com"
+  },
+  "workDir": "/tmp/CTM/workdir",
+  "outputDir": "/tmp/CTM/reports",
+  "log": {
+    "level": "INFO"
+  },
+  "mapping": {
+    "local": "/tmp/CTM/mappingGHExample.json"
+  },
+  "testReport": [{
+    "type": "xunit-xml",
+    "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
+  }]
+}
+```
+Note the [`mapping`](CTM-Guidebook#4-configuration-file) element, which replaces the `sourcecode` element from example [Code annotated requirement mapping](#Code-annotated-requirement-mapping). 
 
 ## Using multiple source code repositories
 
