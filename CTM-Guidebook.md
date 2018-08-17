@@ -206,9 +206,11 @@ Ensure to also set the field ```basicAuth``` if you set ```createLinksInBacklogI
 
   - `language` Either `java`, `javascript` or `python`
   - `local` (**optional**) Local path to your sourcecode. Either `local` or `git` must be given.  
-  If `local` and `git` are given, CTM will clone the sourcecode into the location given at `local`
+  If `local` is given, CTM will parse the sourcecode from the local source
   - `git` (**optional**) GitHub repository that stores your sourcecode. Either `local` or `git` must be given.  
-  If `local` and `git` are given, CTM will clone the sourcecode into the location given at `local`
+  If `git` is given, CTM will clone the GitHub repository into the `workDir` direcory and parse the file from it. Also it will create a link in the [traceability reports](#7-overall-traceability-report) which point to the sourcecode location at GitHub.  
+  If `local` and `git` are given and `local` already contains a clone of the `git` GitHub repository, CTM will call a `git pull` to ensure the sourcecode is up to date and then parse the sourcecode.  
+  If `local` is an empty folder, CTM will try to clone the `git` GitHub repository into the `local` location and parse it from there.  
 
   :exclamation: Use either the `mapping` or `sourcecode` element in your configuration file, not both.
 
