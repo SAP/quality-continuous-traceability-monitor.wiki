@@ -89,6 +89,7 @@ A `json` file containing a list of tests and the requirements they are traced to
         "relativePath": "./myOrg/mySourcecodeRepo/myBigTest.java"
     }
   ```
+  `git` contains the GitHub repository coordinates while `relativePath` contains the relative location of the automated test source code inside the GitHub repository.
 
 See a complete [json requirement mapping file example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/requirementMappingExamples/requirementMappingJavaExample.json).
 
