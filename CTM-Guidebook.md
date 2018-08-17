@@ -81,7 +81,7 @@ A `json` file containing a list of tests and the requirements they are traced to
   **Example:**  
   ```json
     "filelocation": {
-	"git": {
+        "git": {
           "organization": "myOrg",
           "repository": "mySourcecodeRepo",
           "branch": "master"
