@@ -10,7 +10,7 @@ You can have your requirements as issues in one of the following tools
 
 ## 2. Tracing Methods
 
-CTM provides two ways for connecting requirements with the test code. Either via [parsing your sourcecode for annotated/commented](#code-annotations) tests (language dependent) or via a `json` [requirement mapping file](#requirement-mapping-file) (not language dependent)
+CTM provides two ways for connecting requirements with the test code. Either via [parsing your source code for annotated/commented](#code-annotations) tests (language dependent) or via a `json` [requirement mapping file](#requirement-mapping-file) (not language dependent)
 
 ### Code Annotations
 
@@ -35,7 +35,7 @@ You can use a comment directly in your test code to connect it with specific req
 If you miss your language of choise, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own ([we're welcoming pull-requests](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/CONTRIBUTING.md) :wink:)
 
 **Configuration setting:**  
-In order to use code annotations, use the ```sourcecode``` setting in the [CTM configuration](#4-configuration-file)
+In order to use code annotations, use the ```source code``` setting in the [CTM configuration](#4-configuration-file)
 
 
 ### Requirement Mapping File
@@ -205,12 +205,13 @@ Ensure to also set the field ```basicAuth``` if you set ```createLinksInBacklogI
   ```
 
   - `language` Either `java`, `javascript` or `python`
-  - `local` (**optional**) Local path to your sourcecode. Either `local` or `git` must be given.  
-  If `local` is given, CTM will parse the sourcecode from the local source
-  - `git` (**optional**) GitHub repository that stores your sourcecode. Either `local` or `git` must be given.  
-  If `git` is given, CTM will clone the GitHub repository into the `workDir` direcory and parse the file from it. Also it will create a link in the [traceability reports](#7-overall-traceability-report) which point to the sourcecode location at GitHub.  
-  If `local` and `git` are given and `local` already contains a clone of the `git` GitHub repository, CTM will call a `git pull` to ensure the sourcecode is up to date and then parse the sourcecode.  
-  If `local` is an empty folder, CTM will try to clone the `git` GitHub repository into the `local` location and parse it from there.  
+  - `local` (**optional**) Local path to your source code. Either `local` or `git` must be given.  
+  If `local` is given, CTM will parse the source code from the local source
+  - `git` (**optional**) GitHub repository that stores your source code. Either `local` or `git` must be given.  
+  If `git` is given, CTM will clone the GitHub repository into the `workDir` directory and parse the file from it. Also it will create a link in the [traceability reports](#7-overall-traceability-report) which points to the source code location at GitHub.  
+ 
+  If `local` and `git` are given and `local` already contains a clone of the `git` GitHub repository, CTM will call a `git pull` to ensure the source code is up to date and then parse the source code.  
+  If `local` and `git` are given and `local` is an empty folder, CTM will try to clone the `git` GitHub repository into the `local` location and parse it from there.  
 
   :exclamation: Use either the `mapping` or `sourcecode` element in your configuration file, not both.
 
