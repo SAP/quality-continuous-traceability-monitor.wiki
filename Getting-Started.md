@@ -202,6 +202,51 @@ What if the product's source code is not written in any of the [supported langua
         - **/tmp/CTM/reports/ctm_report_all.html**  
         ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
 
+4. You could further improve the generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report), by adding the source code location to the [requirement mapping file](CTM-Guidebook#requirement-mapping-file):
+    ```json
+    [
+      {
+        "source_reference": "com.mycorp.AppTest.testApp()",
+        "filelocation": {
+          "git": {
+            "organization": "doergn",
+            "repository": "sourcecodeRepo",
+            "branch": "master"
+          },
+          "relativePath": "./src/test/java/com/mycorp/AppTest.java"
+        },
+        "github_keys": [
+          "doergn/sourcecodeRepo#1"
+        ]
+      }
+    ]
+    ```
+    Note the new `filelocation` element. `git` contains the GitHub repository coordinates while `relativePath` contains the relative location of the automated test source code inside the GitHub repository.  
+  
+    The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:   
+    - **/tmp/CTM/reports/ctm_report_all.json**   
+    ```json
+    {
+      "doergn/sourcecodeRepo#1": {
+        "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+        "test_cases": [
+          {
+            "test_fullname": "com.mycorp.AppTest.testApp",
+            "test_name": "testApp",
+            "test_class": "com.mycorp.AppTest",
+            "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+            "passed": true,
+            "skipped": false
+          }]
+        }
+    }
+    ```  
+    Note the new `test_source` element  
+    - **/tmp/CTM/reports/ctm_report_all.html** 
+    ![Overall traceability report with source code link](assets/images/ctm_examples_result_overall_link.png)
+    Note the new link at the source code
+
+
 ## Using multiple source code repositories
 
 ## Using the traceability repository
