@@ -81,7 +81,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
         }
         ```  
         - **/tmp/CTM/reports/ctm_report_all.html** 
-          ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
+        ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
 
 
 ## Requirement mapping file
@@ -133,7 +133,7 @@ What if the product's source code is not written in any of the [supported langua
     ```
     - As no source code needs to be parsed (the mapping between product requirement and automated test is now in the `r_mapping.json` file), CTM started right away with parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml`
     - The last two log entries `Create Traces` and `Create HTML and JSON reports` indicate CTM wrote the [overall traceability report](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) into the given `outputDir`:
-    - **/tmp/CTM/reports/ctm_report_all.json**  
+        - **/tmp/CTM/reports/ctm_report_all.json**  
         ```json
         {
           "doergn/sourcecodeRepo#1": {
@@ -150,7 +150,7 @@ What if the product's source code is not written in any of the [supported langua
         }
         ```  
         - **/tmp/CTM/reports/ctm_report_all.html**  
-          ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
+        ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
 
 ## Using multiple source code repositories
 
