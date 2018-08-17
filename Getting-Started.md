@@ -4,17 +4,17 @@ On this page you can find some simple examples, which should give you a quick st
 If you want to deepen your CTM knowledge, please see our [CTM Guidebook](./CTM-Guidebook) on more configuration options. 
 
 ## Example conditions
-In all given examples below we use [GitHub](https://github.com) issues to define our product requirements:  
+ - In all given examples below we use [GitHub](https://github.com) issues to define our product requirements:  
 ![Requirement definition in GitHub](assets/images/ctm_examples_GHrequirement.png)
-See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supportted by CTM
+See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supported by CTM
 
-:exclamation: All CTM command line calls are given here as `ctm <arguments>`.  
+ - :exclamation: All CTM command line calls are given here as `ctm <arguments>`.  
 In case you used `go get github.com/SAP/quality-continuous-traceability-monitor` to obtain your CTM instance, please use `quality-continuous-traceability-monitor <arguments>` to execute CTM.  
 **Mac and Linux**: You could also create a symbolic link as `ctm` to `quality-continuous-traceability-monitor` to call CTM by it's abbreviation (`ln -s $GOPATH/bin/quality-continuous-traceability-monitor $GOPATH/bin/ctm`).
 
 ## Code annotated requirement mapping
 
-1. The product's source code is written in `Java`. Each automated test that safeguards a product requirement gets a [specific comment](CTM-Guidebook#code-annotations) which assigns the test to the corresponding product requirement. 
+1. The product's source code is written in `Java`. Each automated test, that safeguards a product requirement, gets a [specific comment](CTM-Guidebook#code-annotations) which assigns the test to the corresponding product requirement. 
 ```java
 ...
     /** 
@@ -29,7 +29,7 @@ In case you used `go get github.com/SAP/quality-continuous-traceability-monitor`
 ```
 Note the `// Trace(GitHub:doergn/sourcecodeRepo#1)` comment which assign this test to product requirement #1
 
-2. CTM requires a configuration file to run. So we create a test file called `myCTMconfig.json` with the following content:  
+2. CTM requires a configuration file to run. So we create a text file called `myCTMconfig.json` with the following content:  
 ```json
 {
   "github": {
@@ -53,7 +53,7 @@ Note the `// Trace(GitHub:doergn/sourcecodeRepo#1)` comment which assign this te
 Note the [`sourcecode`](CTM-Guidebook#4-configuration-file) element which points to the local source code folder. The element [testReport](CTM-Guidebook#4-configuration-file) points to the local test result report.  
 Details on the other configuration elements can be found in the [CTM Guidebook](CTM-Guidebook#4-configuration-file).
 
-3. Execute CTM with the just created config file: `ctm -c testReport` which should generate an output like:  
+3. Execute CTM with the just created config file: `ctm -c myCTMconfig.json` which should generate an output like:  
 ```
 I0817 10:20:56.924698    7759 performance.go:13] Parse java sourcecode (/home/doergn/sourcecodeRepo) took 1.029272ms
 I0817 10:20:56.924872    7759 xunit.go:127] Parsing /home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml
@@ -61,9 +61,28 @@ I0817 10:20:56.925226    7759 performance.go:13] Scan xunit XML test reports too
 I0817 10:20:56.925253    7759 performance.go:13] Create Traces took 1.251µs
 I0817 10:20:56.925312    7759 performance.go:13] Create HTML and JSON reports took 51.785µs
 ```
-- According to the output, CTM started parsing the java sourcecode in `/home/doergn/sourcecodeRepo` for traceability annotated tests. 
-- After that was done in `1.029272ms`, it started parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml` as it was obviously the only xunit-xml test result it found in the configured path `/home/doergn/sourcecodeRepo/target/surefire-reports` (see `testReport` configuration in testReport). 
-- With the collected data CTM started to generate the results and wrote them into the given `outputDir`. 
+- According to the output, CTM started parsing the java sourcecode in `/home/doergn/sourcecodeRepo` for traceability annotated tests which took it `1.029272ms`
+- Second line shows it started parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml` as it was obviously the only xunit-xml test result it found in the configured path `/home/doergn/sourcecodeRepo/target/surefire-reports` (see `testReport` configuration above)
+- With the collected data, CTM generated the [overall traceability report](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) and wrote it into the given `outputDir`:
+    - **/tmp/CTM/reports/ctm_report_all.json**  
+    ```json
+    {
+      "doergn/sourcecodeRepo#1": {
+        "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+        "test_cases": [
+            {
+                "test_fullname": "com.mycorp.AppTest.testApp",
+                "test_name": "testApp",
+                "test_class": "com.mycorp.AppTest",
+                "passed": true,
+                "skipped": false
+            }
+        ]
+      }
+    }
+    ```
+    - **/tmp/CTM/reports/ctm_report_all.html** 
+      ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
 
 
 ## Requirement mapping file
