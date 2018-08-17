@@ -61,7 +61,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
     I0817 10:20:56.925253    7759 performance.go:13] Create Traces took 1.251µs
     I0817 10:20:56.925312    7759 performance.go:13] Create HTML and JSON reports took 51.785µs
     ```
-    - According to the output, CTM started parsing the java sourcecode in `/home/doergn/sourcecodeRepo` for  traceability annotated tests which took it `1.029272ms`  
+    - According to the output, CTM started parsing the java source code in `/home/doergn/sourcecodeRepo` for  traceability annotated tests which took it `1.029272ms`  
     - Second line shows it started parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire- reports/TEST-com.mycorp.AppTest.xml` as it was obviously the only xunit-xml test result it found in the configured path `/home/doergn/sourcecodeRepo/target/surefire-reports` (see `testReport` configuration above)
     - With the collected data, CTM generated the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) and wrote it into the given `outputDir`:
         - **/tmp/CTM/reports/ctm_report_all.json**  
@@ -81,7 +81,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
         }
         ```  
         - **/tmp/CTM/reports/ctm_report_all.html** 
-        ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
+        ![Overall traceability report](assets/images/ctm_examples_result_overall.png)
 
 4. You could further improve the generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report), by adding the GitHub repository to the `sourcecode` element:
     ```json
@@ -109,6 +109,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
       }]
     }
     ```
+    Note the new `git` element under `sourecode`  
     The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:   
     - **/tmp/CTM/reports/ctm_report_all.json**   
     ```json
@@ -127,8 +128,10 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
         }
     }
     ```  
+    Note the new `test_source` element  
     - **/tmp/CTM/reports/ctm_report_all.html** 
-    ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall_link.png)
+    ![Overall traceability report with source code link](assets/images/ctm_examples_result_overall_link.png)
+    Note the new link at the source code
 
 ## Requirement mapping file
 
