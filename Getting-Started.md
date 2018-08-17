@@ -63,7 +63,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
     ```
     - According to the output, CTM started parsing the java sourcecode in `/home/doergn/sourcecodeRepo` for  traceability annotated tests which took it `1.029272ms`  
     - Second line shows it started parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire- reports/TEST-com.mycorp.AppTest.xml` as it was obviously the only xunit-xml test result it found in the configured path `/home/doergn/sourcecodeRepo/target/surefire-reports` (see `testReport` configuration above)
-    - With the collected data, CTM generated the [overall traceability report](https://github.com/SAP/quality-continuous-  traceability-monitor/wiki/CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) and wrote it into the given `outputDir`:
+    - With the collected data, CTM generated the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) and wrote it into the given `outputDir`:
         - **/tmp/CTM/reports/ctm_report_all.json**  
         ```json
         {
@@ -83,6 +83,52 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
         - **/tmp/CTM/reports/ctm_report_all.html** 
         ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall.png)
 
+4. You could further improve the generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report), by adding the GitHub repository to the `sourcecode` element:
+    ```json
+    {
+      "github": {
+        "base_url": "https://github.com"
+      },
+      "workDir": "/tmp/CTM/workdir",
+      "outputDir": "/tmp/CTM/reports",
+      "log": {
+        "level": "INFO"
+      },
+      "sourcecode": [{
+        "local": "/home/doergn/sourcecodeRepo",
+        "git": {
+          "organization": "doergn",
+          "repository": "sourcecodeRepo",
+          "branch": "master"
+        },
+        "language": "java"
+      }],
+      "testReport": [{
+        "type": "xunit-xml",
+        "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
+      }]
+    }
+    ```
+    The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:  
+        - **/tmp/CTM/reports/ctm_report_all.json**   
+        ```json
+        {
+          "doergn/sourcecodeRepo#1": {
+              "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+              "test_cases": [
+              {
+                "test_fullname": "com.mycorp.AppTest.testApp",
+                "test_name": "testApp",
+                "test_class": "com.mycorp.AppTest",
+                "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+                "passed": true,
+                "skipped": false
+              }]
+          }
+        }
+        ```
+        - **/tmp/CTM/reports/ctm_report_all.html** 
+        ![Requirement definition in GitHub](assets/images/ctm_examples_result_overall_link.png)
 
 ## Requirement mapping file
 
