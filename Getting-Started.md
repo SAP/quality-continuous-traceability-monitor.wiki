@@ -336,6 +336,8 @@ Once this is set, you can add the `traceabilityRepo` element to your [configurat
 }
 ```
 
+![Traceability Example Report](assets/images/ctm_examples_tr.png)
+
 Find further information on the [traceability repository](CTM-Guidebook#9-traceability-repository) in the [CTM Guidebook](CTM-Guidebook#9-traceability-repository)
 
 ## Working with releases
@@ -412,3 +414,8 @@ New releases introduce new product requirements (and new automated tests). You m
     I0820 17:26:44.081733    5079 performance.go:13] Create HTML and JSON reports took 430.903µs
 
 ```
+
+![Overall Traceability Report](assets/images/ctm_examples_overallReport.png)
+![Delivery Traceability Report](assets/images/ctm_examples_deliveryReport.png)
+![Traceability delivery readme](assets/images/ctm_examples_tr_readme.png)
+![Traceability release](assets/images/ctm_examples_tr_release.png)
