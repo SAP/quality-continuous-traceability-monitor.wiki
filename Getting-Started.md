@@ -12,7 +12,7 @@ See our [CTM Guidebook](CTM-Guidebook#1-requirements) which other tools are supp
 In case you used `go get github.com/SAP/quality-continuous-traceability-monitor` to obtain your CTM instance, please use `quality-continuous-traceability-monitor <arguments>` to execute CTM.  
 **Mac and Linux**: You could also create a symbolic link as `ctm` to `quality-continuous-traceability-monitor` to call CTM by it's abbreviation (`ln -s $GOPATH/bin/quality-continuous-traceability-monitor $GOPATH/bin/ctm`).
 
-## Code annotated requirement mapping
+## Requirment mapping in the source code
 
 1. The product's source code is written in `Java`. Each automated test, that safeguards a product requirement, gets a [specific comment](CTM-Guidebook#code-annotations) which assigns the test to the corresponding product requirement. 
     ```java
@@ -29,7 +29,7 @@ In case you used `go get github.com/SAP/quality-continuous-traceability-monitor`
     ```
     Note the `// Trace(GitHub:doergn/sourcecodeRepo#1)` comment which assign this test to product requirement #1
 
-2. CTM requires a configuration file to run. So we create a text file called `myCTMconfig.json` with the following content:  
+2. CTM requires a [configuration file](CTM-Guidebook#4-configuration-file) to run. So we create a text file called `myCTMconfig.json` with the following content:  
     ```json
     {
       "github": {
@@ -134,7 +134,45 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
     ![Overall traceability report with source code link](assets/images/ctm_examples_result_overall_link.png)
     Note the new link at the source code
 
-## Requirement mapping file
+5. In case your source code is spread across multiple GitHub repositories and you want to have a combined traceability view on your requirements, you can enter multiple source code repositories in the `sourcecode` element of your [configuration file](CTM-Guidebook#4-configuration-file) like this:
+    ```json
+    {
+      "github": {
+        "base_url": "https://github.com"
+      },
+      "workDir": "/tmp/CTM/workdir",
+      "outputDir": "/tmp/CTM/reports",
+      "log": {
+        "level": "INFO"
+      },
+      "sourcecode": [{
+        "local": "/home/doergn/sourcecodeRepo",
+        "git": {
+          "organization": "doergn",
+          "repository": "sourcecodeRepo",
+          "branch": "master"
+        },
+        "language": "java"
+      },
+      {
+        "local": "/home/doergn/sourcecodeRepo2",
+        "git": {
+          "organization": "doergn",
+          "repository": "sourcecodeRepo2",
+          "branch": "master"
+        },
+        "language": "java"
+      }],
+      "testReport": [{
+        "type": "xunit-xml",
+        "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
+      }]
+    }
+    ```
+
+
+
+## Requirement mapping via one dedicated file
 
 What if the product's source code is not written in any of the [supported languages](CTM-Guidebook#code-annotations)? Also some teams don't want/can't add comments to their automated tests. In this case you can pass a [requirement mapping file](CTM-Guidebook#requirement-mapping-file) to CTM. The [requirement mapping file](CTM-Guidebook#requirement-mapping-file) is a `json` file which maintains the relations between product requirement and automated test.
 
@@ -176,12 +214,13 @@ What if the product's source code is not written in any of the [supported langua
 3. Execute CTM with the config file: `ctm -c myCTMconfig.json` which should generate an output like:  
     ```
     I0817 14:25:19.260275   10311 performance.go:13] Read mapping file took 38.735µs
-    I0817 14:25:19.260465   10311 xunit.go:127] Parsing /home/dirk/git/sourcecodeRepo/target/surefire-reports/TEST-    com.mycorp.AppTest.xml
+    I0817 14:25:19.260465   10311 xunit.go:127] Parsing /home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml
     I0817 14:25:19.260947   10311 performance.go:13] Scan xunit XML test reports took 509.375µs
     I0817 14:25:19.260974   10311 performance.go:13] Create Traces took 1.688µs
     I0817 14:25:19.261068   10311 performance.go:13] Create HTML and JSON reports took 87.454µs
     ```
-    - As no source code needs to be parsed (the mapping between product requirement and automated test is now in the `r_mapping.json` file), CTM started right away with parsing the xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml`
+    - The mapping between product requirement and automated test is in the `r_mapping.json` file so CTM starts with parsing this file which took 38.735µs
+    - The xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml` is parsed in 509.375µs as indicates in line 2 & 3
     - The last two log entries `Create Traces` and `Create HTML and JSON reports` indicate CTM wrote the [overall traceability report](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) into the given `outputDir`:
         - **/tmp/CTM/reports/ctm_report_all.json**  
         ```json
@@ -246,11 +285,130 @@ What if the product's source code is not written in any of the [supported langua
     ![Overall traceability report with source code link](assets/images/ctm_examples_result_overall_link.png)
     Note the new link at the source code
 
+## Continuous trace of automated test results per product requirement
 
-## Using multiple source code repositories
+In both examples given above, CTM creates an [overall traceability report](CTM-Guidebook#7-overall-traceability-report) consisting of two files (`json` and `html` formated). These files could be further process by additional tools or put on a web server for the team's constant reference.  
+In order to ease the access to the CTM results, thus raising the team's quality awareness, you can also configure CTM to store it's result in a dedicated GitHub repository, the [traceability repository](CTM-Guidebook#9-traceability-repository).  
+All you need is:
+ - an empty GitHub repository (on [GitHub](https://github.com/) or on your [Enterprise GitHub](https://enterprise.github.com/home) instance)
+ - a working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
 
-## Using the traceability repository
+Once this is set, you can add the `traceabilityRepo` element to your [configuration file](CTM-Guidebook#4-configuration-file) like this:
+```json
+{
+  "github": {
+    "base_url": "https://github.com"
+  },
+  "workDir": "/tmp/CTM/workdir",
+  "outputDir": "/tmp/CTM/reports",
+  "log": {
+    "level": "INFO"
+  },
+  "sourcecode": [{
+    "local": "/home/doergn/sourcecodeRepo",
+    "git": {
+      "organization": "doergn",
+      "repository": "sourcecodeRepo",
+      "branch": "master"
+    },
+    "language": "java"
+  },
+  {
+    "local": "/home/doergn/sourcecodeRepo2",
+    "git": {
+      "organization": "doergn",
+      "repository": "sourcecodeRepo2",
+      "branch": "master"
+    },
+    "language": "java"
+  }],
+  "traceabilityRepo": {
+    "git": {
+      "organization": "doergn",
+      "repository": "traceabilityRepo",
+      "branch": "master"
+    }
+  },
+  "testReport": [{
+    "type": "xunit-xml",
+    "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
+  }]
+}
+```
 
-## Adding traceability repository links to requirements
+Find further information on the [traceability repository](CTM-Guidebook#9-traceability-repository) in the [CTM Guidebook](CTM-Guidebook#9-traceability-repository)
 
-## Using CTM to document a certain release
+## Working with releases
+
+New releases introduce new product requirements (and new automated tests). You might want to persist the information which product requirement (covered by which automated test results) was delivered with a certain release. Therefore you can create a [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional), which maps a product requirement to a specific release.
+
+1. Create a new [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional), named `delivery1_0_0.json` which looks like this:
+    ```json
+    {
+      "program": "MyProgram",
+      "delivery": "1.0.0",
+      "github_keys": [
+        "doergn/sourcecodeRepo#1"
+      ]
+    }
+    ```
+    This file describes for CTM that the product requirement defined in `doergn/sourcecodeRepo#1` is delivered in release `1.0.0` of a program named `MyProgram`.
+
+    ❗️ As the mapping between product requirement and release is done in an own file, it does not matter, weather you use 
+[code annotated requirement mapping](#code-annotated-requirement-mapping) or a [requirement mapping file](requirement-mapping-file)
+
+2. Make sure to set the GitHub access token in the [configuration file](CTM-Guidebook#4-configuration-file):
+    ```json
+    {
+      "github": {
+        "base_url": "https://github.com",
+        "access_token": "12345",
+        "createLinksInBacklogItems": true
+      },
+      "workDir": "/tmp/CTM/workdir",
+      "outputDir": "/tmp/CTM/reports",
+      "log": {
+        "level": "INFO"
+      },
+      "mapping": {
+        "local": "/tmp/CTM/r_mapping.json"
+      },
+      "traceabilityRepo": {
+        "git": {
+          "organization": "doergn",
+          "repository": "traceabilityRepo",
+          "branch": "master"
+        }
+      },
+      "testReport": [{
+        "type": "xunit-xml",
+        "local": "/home/doergn/sourcecodeRepo/target/surefire-reports"
+      }]
+    }
+    ```
+    Note the `access_token` element unter `github` which contains the [GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) with at least scope `repo`. 
+
+    Also note the `createLinksInBacklogItems` element under `github` which [adds a link to the requirement](CTM-Guidebook#linking-the-requirement-to-its-automated-test-status) pointing to [traceability repository](CTM-Guidebook#9-traceability-repository)
+
+3. Execute CTM with the config file `myCTMconfig.json` and the new [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional) `delivery1_0_0.json`:  
+    `ctm -c myCTMconfig.json -df delivery1_0_0.json`.  
+    The output should look like this:  
+    ```
+    I0820 17:26:37.847075    5079 performance.go:13] Read mapping file took 34.805µs
+    I0820 17:26:37.847236    5079 xunit.go:127] Parsing /home/dorgn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml
+    I0820 17:26:37.847572    5079 performance.go:13] Scan xunit XML test reports took 355.38µs
+    I0820 17:26:37.847590    5079 performance.go:13] Create Traces took 1.209µs
+    Counting objects: 11, done.
+    Delta compression using up to 2 threads.
+    Compressing objects: 100% (7/7), done.
+    Writing objects: 100% (11/11), 889 bytes | 889.00 KiB/s, done.
+    Total 11 (delta 3), reused 0 (delta 0)
+    remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+    To github.com:doergn/traceabilityRepo2.git
+       bf1503e..4b565e8  master -> master
+    I0820 17:26:43.623592    5079 performance.go:13] Create GitHub report took 5.775976631s
+    W0820 17:26:43.623745    5079 github.go:256] Cache file not found. Create new one at /tmp/CTM/workdir    /.commentCache
+    I0820 17:26:44.081163    5079 performance.go:13] Create links in GitHub Backlog items took 457.463117ms
+    I0820 17:26:44.081733    5079 performance.go:13] Create HTML and JSON reports took 430.903µs
+
+```
