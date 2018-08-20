@@ -407,7 +407,7 @@ New releases introduce new product requirements (and new automated tests). You m
     To github.com:doergn/traceabilityRepo2.git
        bf1503e..4b565e8  master -> master
     I0820 17:26:43.623592    5079 performance.go:13] Create GitHub report took 5.775976631s
-    W0820 17:26:43.623745    5079 github.go:256] Cache file not found. Create new one at /tmp/CTM/workdir    /.commentCache
+    W0820 17:26:43.623745    5079 github.go:256] Cache file not found. Create new one at /tmp/CTM/workdir/.commentCache
     I0820 17:26:44.081163    5079 performance.go:13] Create links in GitHub Backlog items took 457.463117ms
     I0820 17:26:44.081733    5079 performance.go:13] Create HTML and JSON reports took 430.903µs
 
