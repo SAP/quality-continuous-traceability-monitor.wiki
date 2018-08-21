@@ -110,7 +110,7 @@ Details on the other configuration elements can be found in the [CTM Guidebook](
       }]
     }
     ```
-    Note the new `git` element under `sourecode`  
+    Note the new `git` element under `sourcecode`  
   
     The generated [overall traceability report](CTM-Guidebook#7-overall-traceability-report) will now also contain a link to the corresponding source code in the GitHub repository:   
     - **/tmp/CTM/reports/ctm_report_all.json**   
