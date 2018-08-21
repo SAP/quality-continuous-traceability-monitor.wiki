@@ -4,7 +4,7 @@
 
 If you want to start right away, please have a look into our [Getting started](Getting-Started) page. The page provides you with a set of examples how to use and configure CTM.  
 
-If you want to dive deeper into configuration options of CTM to unleash it's full potential, please have a look at the [CTM Guidebook](CTM-Guidebook)  
+If you want to dive deeper into configuration options of CTM and unleash its full potential, please have a look at the [CTM Guidebook](CTM-Guidebook)  
 
  
    
