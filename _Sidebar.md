@@ -1,11 +1,10 @@
 ## Quick-Navigation
 
 ### [Getting Started](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/Getting-Started)
- 1. [Code annotated requirement mapping](Getting-Started#code-annotated-requirement-mapping)
- 2. [Requirement mapping file](Getting-Started#requirement-mapping-file)
- 3. Using multiple source code repositories
- 4. Using the traceability repository
- 5. Adding traceability repository links to requirements
+ 1. [Requirment mapping in the source code](Getting-Started#requirment-mapping-in-the-source-code)
+ 2. [Requirement mapping via one dedicated file](Getting-Started#requirement-mapping-via-one-dedicated-file)
+ 3. [Continuous trace of automated test results per product requirement](Getting-Started#continuous-trace-of-automated-test-results-per-product-requirement)
+ 4. [Working with releases](Getting-Started#working-with-releases)
 
 ### [CTM Guidebook](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook)
  1. [Requirements](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#1-requirements)
