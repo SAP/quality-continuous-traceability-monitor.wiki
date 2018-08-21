@@ -418,9 +418,13 @@ New releases introduce new product requirements (and new automated tests). You m
     ![Traceability delivery readme](assets/images/ctm_examples_tr_readme.png)
     A delivery has been created in the [traceability repository](CTM-Guidebook#9-traceability-repository)
     ![Traceability release](assets/images/ctm_examples_tr_release.png)
-    A [GitHub release](https://help.github.com/articles/about-releases/) is created for the new delivery  
-    The lines `Cache file not found. Create new one at /tmp/CTM/workdir/.commentCache` and `Create links in GitHub Backlog items` results from the [`createLinksInBacklogItems`](CTM-Guidebook#linking-the-requirement-to-its-automated-test-status) [configuration file](CTM-Guidebook#4-configuration-file) entry.  
-    The last line `Create HTML and JSON reports took` now indicates the generation of the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) and the [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional) (both in `json` and `html`) in the given `outputDir`:
+    A [GitHub release](https://help.github.com/articles/about-releases/) is created for the new delivery   
+
+    The lines  
+      - `Cache file not found. Create new one at /tmp/CTM/workdir/.commentCache`  
+      - `Create links in GitHub Backlog items` 
+    results from the [`createLinksInBacklogItems`](CTM-Guidebook#linking-the-requirement-to-its-automated-test-status) [configuration file](CTM-Guidebook#4-configuration-file) entry.   
+    The last line `Create HTML and JSON reports` now indicates the generation of the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) and the [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional) (both in `json` and `html`) in the given `outputDir`:
     - **/tmp/CTM/reports/ctm_report_all.json** 
     ```json
     {
