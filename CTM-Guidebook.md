@@ -35,7 +35,7 @@ You can use a comment directly in your test code to connect it with specific req
 If you miss your language of choice, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own ([we're welcoming pull-requests](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/CONTRIBUTING.md) :wink:)
 
 **Configuration setting:**  
-In order to use code annotations, use the ```source code``` setting in the [CTM configuration](#4-configuration-file)
+In order to use code annotations, use the ```sourcecode``` setting in the [CTM configuration](#4-configuration-file)
 
 
 ### Requirement Mapping File
