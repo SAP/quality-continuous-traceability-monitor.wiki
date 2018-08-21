@@ -1,6 +1,6 @@
 # Getting started with CTM
 
-On this page you can find some simple examples, which should give you a quick start into CTM.  
+On this page you can find some examples, which should give you a quick start into CTM.  
 If you want to deepen your CTM knowledge, please see our [CTM Guidebook](./CTM-Guidebook) on more configuration options. 
 
 ## Example conditions
