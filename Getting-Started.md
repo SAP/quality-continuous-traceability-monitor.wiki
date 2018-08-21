@@ -220,8 +220,8 @@ What if the product's source code is not written in any of the [supported langua
     I0817 14:25:19.260974   10311 performance.go:13] Create Traces took 1.688µs
     I0817 14:25:19.261068   10311 performance.go:13] Create HTML and JSON reports took 87.454µs
     ```
-    - The mapping between product requirement and automated test is in the `r_mapping.json` file so CTM starts with parsing this file which took 38.735µs
-    - The xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml` is parsed in 509.375µs as indicates in line 2 & 3
+    - The mapping between product requirements and their automated tests is done in the `r_mapping.json` file. CTM started parsing this file which took 38.735µs
+    - The xunit-xml test report `/home/doergn/sourcecodeRepo/target/surefire-reports/TEST-com.mycorp.AppTest.xml` is parsed in 509.375µs as indicated in line 2 & 3
     - The last two log entries `Create Traces` and `Create HTML and JSON reports` indicate CTM wrote the [overall traceability report](https://github.com/SAP/quality-continuous-traceability-monitor/wiki/CTM-Guidebook#7-overall-traceability-report) (`json` and `html`) into the given `outputDir`:
         - **/tmp/CTM/reports/ctm_report_all.json**  
         ```json
