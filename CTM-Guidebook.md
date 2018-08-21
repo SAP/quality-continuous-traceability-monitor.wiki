@@ -479,4 +479,4 @@ _Figure 9.5: (GitHub based) Requirement definition with CTM added link to tracea
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
 
-Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is used to track which requirements have already been linked. In case this file gets lost (e.g. because you deleted the `workDir`), CTM will add a new link to the requirement, which might causes doublicates links/comments.
+Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is used to track which requirements have already been linked. In case this file gets lost (e.g. because you deleted the `workDir`), CTM will add a new link to the requirement, which might causes doublicate links/comments.
