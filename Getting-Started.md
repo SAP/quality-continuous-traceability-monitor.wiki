@@ -335,7 +335,9 @@ Once this is set, you can add the `traceabilityRepo` element to your [configurat
   }]
 }
 ```
+Note the [`traceabilityRepo`](CTM-Guidebook#9-traceability-repository) element.  
 
+Executing CTM will still generate the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) in `json` and `HTML` format, but in additional also maintain the [traceability repository](CTM-Guidebook#9-traceability-repository).
 ![Traceability Example Report](assets/images/ctm_examples_tr.png)
 
 Find further information on the [traceability repository](CTM-Guidebook#9-traceability-repository) in the [CTM Guidebook](CTM-Guidebook#9-traceability-repository)
@@ -356,8 +358,7 @@ New releases introduce new product requirements (and new automated tests). You m
     ```
     This file describes for CTM that the product requirement defined in `doergn/sourcecodeRepo#1` is delivered in release `1.0.0` of a program named `MyProgram`.
 
-    ❗️ As the mapping between product requirement and release is done in an own file, it does not matter, weather you use 
-[code annotated requirement mapping](#code-annotated-requirement-mapping) or a [requirement mapping file](requirement-mapping-file)
+    ❗️ As the mapping between product requirement and release is done in a [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional), it does not matter, whether you use [code annotated requirement mapping](#code-annotated-requirement-mapping) or a [requirement mapping file](requirement-mapping-file)
 
 2. Make sure to set the GitHub access token in the [configuration file](CTM-Guidebook#4-configuration-file):
     ```json
@@ -413,8 +414,51 @@ New releases introduce new product requirements (and new automated tests). You m
     I0820 17:26:44.081163    5079 performance.go:13] Create links in GitHub Backlog items took 457.463117ms
     I0820 17:26:44.081733    5079 performance.go:13] Create HTML and JSON reports took 430.903µs
     ```
+    After line four you can see the output of the [git command line client](https://git-scm.com/downloads), which updates and pushes changes to the [traceability repository](CTM-Guidebook#9-traceability-repository). Also a [GitHub release](https://help.github.com/articles/about-releases/) is created for the new delivery.  
+    ![Traceability delivery readme](assets/images/ctm_examples_tr_readme.png)
+    A delivery has been created in the [traceability repository](CTM-Guidebook#9-traceability-repository)
+    ![Traceability release](assets/images/ctm_examples_tr_release.png)
+    A [GitHub release](https://help.github.com/articles/about-releases/) is created for the new delivery  
+    The lines `Cache file not found. Create new one at /tmp/CTM/workdir/.commentCache` and `Create links in GitHub Backlog items` results from the [`createLinksInBacklogItems`](CTM-Guidebook#linking-the-requirement-to-its-automated-test-status) [configuration file](CTM-Guidebook#4-configuration-file) entry.  
+    The last line `Create HTML and JSON reports took` now indicates the generation of the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) and the [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional) (both in `json` and `html`) in the given `outputDir`:
+    - **/tmp/CTM/reports/ctm_report_all.json** 
+    ```json
+    {
+        "doergn/sourcecodeRepo#1": {
+            "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+            "test_cases": [
+                {
+                    "test_fullname": "com.mycorp.AppTest.testApp",
+                    "test_name": "testApp",
+                    "test_class": "com.mycorp.AppTest",
+                    "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+                    "passed": true,
+                    "skipped": false
+                }
+            ]
+        }
+    }    
+    ```
+    - **/tmp/CTM/reports/ctm_report_all.html** 
+    ![Overall Traceability Report](assets/images/ctm_examples_overallReport.png)  
 
-![Overall Traceability Report](assets/images/ctm_examples_overallReport.png)
-![Delivery Traceability Report](assets/images/ctm_examples_deliveryReport.png)
-![Traceability delivery readme](assets/images/ctm_examples_tr_readme.png)
-![Traceability release](assets/images/ctm_examples_tr_release.png)
+    - **/tmp/CTM/reports/ctm_report_1.0.0.json** 
+    ```json
+    {
+        "doergn/sourcecodeRepo#1": {
+            "link": "https://github.com/doergn/sourcecodeRepo/issues/1",
+            "test_cases": [
+                {
+                    "test_fullname": "com.mycorp.AppTest.testApp",
+                    "test_name": "testApp",
+                    "test_class": "com.mycorp.AppTest",
+                    "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+                    "passed": true,
+                    "skipped": false
+                }
+             ]
+        }
+    }    
+    ```
+    - **/tmp/CTM/reports/ctm_report_1.0.0.html** 
+    ![Delivery Traceability Report](assets/images/ctm_examples_deliveryReport.png)
