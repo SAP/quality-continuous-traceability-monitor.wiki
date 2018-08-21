@@ -460,6 +460,7 @@ New releases introduce new product requirements (and new automated tests). You m
     Note the two product requirements in the `json` formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report)
     - **/tmp/CTM/reports/ctm_report_all.html** 
     ![Overall Traceability Report](assets/images/ctm_examples_overallReport.png)  
+
     Note the two product requirements in the `html` formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report)
 
     - **/tmp/CTM/reports/ctm_report_1.0.0.json** 
