@@ -14,7 +14,8 @@ In case you used `go get github.com/SAP/quality-continuous-traceability-monitor`
 
 ## Requirment mapping in the source code
 
-1. The product's source code is written in `Java`. Each automated test, that safeguards a product requirement, gets a [specific comment](CTM-Guidebook#code-annotations) which assigns the test to the corresponding product requirement. 
+1. The product's source code is written in `Java` (see the [CTM Guidebook](CTM-Guidebook#code-annotations) for more supported languages).  
+Each automated test, that safeguards a product requirement, gets a [specific comment](CTM-Guidebook#code-annotations) which assigns the test to the corresponding product requirement. 
     ```java
     ...
       /** 
