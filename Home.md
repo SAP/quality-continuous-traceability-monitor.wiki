@@ -10,7 +10,7 @@ If you want to dive deeper into configuration options of CTM and unleash its ful
    
 ***
 
-*We have taken all measures possible to make this post as accurate as possible, but things sometimes fall through the cracks. In case you find any errors or inconsistencies please let us know via our [issues](https://github.com/SAP/quality-continuous-traceability-monitor/issues).*
+*We have taken all measures possible to make this wiki as accurate as possible, but things sometimes fall through the cracks. In case you find any errors or inconsistencies please let us know via our [issues](https://github.com/SAP/quality-continuous-traceability-monitor/issues).*
 
 
 
