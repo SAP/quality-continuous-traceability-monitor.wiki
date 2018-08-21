@@ -387,7 +387,7 @@ This report helps you understand what the impact of failing tests is on your bus
 
 ## 8. Delivery Traceability Report (**optional**)
 
-In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, it additionally creates a report which shows the test status of the selected requirements that have been [annotated in the source code](#code-annotations) or mapped in the the [requirement mapping file]#requirement-mapping-file). This report is generated in two formats `json`and `HTML` and stored in the `outputDir` defined in the [configuration file](#4-configuration-file).  
+In case a [delivery mapping file](#5-delivery-mapping-file-optional) or the [delivery parameters](#6-parameters) were provided to CTM, it additionally creates a report which shows the test status of the selected requirements that have been [annotated in the source code](#code-annotations) or mapped in the the [requirement mapping file](#requirement-mapping-file). This report is generated in two formats `json`and `HTML` and stored in the `outputDir` defined in the [configuration file](#4-configuration-file).  
 The report files are named:
 - ```ctm_report_<delivery>.html```
 - ```ctm_report_<delivery>.json```
