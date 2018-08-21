@@ -422,7 +422,8 @@ New releases introduce new product requirements (and new automated tests). You m
 
     The lines  
       - `Cache file not found. Create new one at /tmp/CTM/workdir/.commentCache`  
-      - `Create links in GitHub Backlog items` 
+      - `Create links in GitHub Backlog items`  
+
     results from the [`createLinksInBacklogItems`](CTM-Guidebook#linking-the-requirement-to-its-automated-test-status) [configuration file](CTM-Guidebook#4-configuration-file) entry.   
     The last line `Create HTML and JSON reports` now indicates the generation of the [overall traceability report](CTM-Guidebook#7-overall-traceability-report) and the [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional) (both in `json` and `html`) in the given `outputDir`:
     - **/tmp/CTM/reports/ctm_report_all.json** 
@@ -440,11 +441,26 @@ New releases introduce new product requirements (and new automated tests). You m
                     "skipped": false
                 }
             ]
+        },
+        "doergn/sourcecodeRepo#2": {
+            "link": "https://github.com/doergn/sourcecodeRepo/issues/2",
+            "test_cases": [
+                {
+                    "test_fullname": "com.mycorp.AppTest.testApp2",
+                    "test_name": "testApp2",
+                    "test_class": "com.mycorp.AppTest",
+                    "test_source": "https://github.com/doergn/sourcecodeRepo/blob/master/src/test/java/com/mycorp/AppTest.java",
+                    "passed": true,
+                    "skipped": false
+                }
+            ]
         }
-    }    
+    }
     ```
+    Note the two product requirements in the 'json' formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report)
     - **/tmp/CTM/reports/ctm_report_all.html** 
     ![Overall Traceability Report](assets/images/ctm_examples_overallReport.png)  
+    Note the two product requirements in the 'html' formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report)
 
     - **/tmp/CTM/reports/ctm_report_1.0.0.json** 
     ```json
@@ -464,5 +480,7 @@ New releases introduce new product requirements (and new automated tests). You m
         }
     }    
     ```
+    Note the one product requirements in the 'json' formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
     - **/tmp/CTM/reports/ctm_report_1.0.0.html** 
     ![Delivery Traceability Report](assets/images/ctm_examples_deliveryReport.png)
+    Note the one product requirements in the 'html' formated [overall traceability report](CTM-Guidebook#7-overall-traceability-report), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
