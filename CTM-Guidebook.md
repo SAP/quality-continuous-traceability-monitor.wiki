@@ -471,7 +471,7 @@ _Figure 9.4: In case a [delivery mapping file](#5-delivery-mapping-file-optional
   * A working [git command line client](https://git-scm.com/downloads) which can be called by CTM and which has access to the above given repository
 
 ### Linking the requirement to its automated test status
-If you use one of the [supported tools](#1-requirements) to store your requirements in, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
+If you use one of the [supported tools](#1-requirements) to store your requirements, CTM can be [configured](#4-configuration-file) to add a link from a requirement to the automated test status in the traceability repository. 
 This link will be included in a comment that CTM will add at the GitHub or Jira issue that represents the requirement.
 
 ![Traceability Repo Release View for Delivery](assets/images/ctm_tr_req_link.png)
@@ -479,4 +479,4 @@ _Figure 9.5: (GitHub based) Requirement definition with CTM added link to tracea
 
 Set the [configuration](#4-configuration-file) parameter `createLinksInBacklogItems` under the `github` or `jira` element to `true` to enable the requirement link creation. 
 
-Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is is used to track which requirements have already be link. In case this file get's lost (e.g. because you deleted the `workDir`, CTM will add a new link to the requirement, regardless of this will result in a doublicate or not.
+Please note, if enabled, CTM will create and maintain a file called `.commentCache` in the [configured](#4-configuration-file) `workDir`. This file is used to track which requirements have already been linked. In case this file gets lost (e.g. because you deleted the `workDir`), CTM will add a new link to the requirement, which might causes doublicates links/comments.
