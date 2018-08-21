@@ -319,7 +319,7 @@ Some of the parameters specifiy configuration values which can also be set in th
 - ```-bi <COMMA_SEPERATED_LIST_OF_REQUIREMENTS>``` (**optional**): List of requirements that are relevant for a certain delivery of your product.  
   This value corresponds to the parameter `github_keys` and `jira_keys` in the [delivery mapping file](#5-delivery-mapping-file-optional)
 
-  **Format**: `\<RequirementSystem\>#\<RequirementId\>`  
+  **Format**: `<RequirementSystem>:<RequirementId>, ...`  
 
   __Example:__ ```-bi GitHub:myOrg/myRepo#5, Jira:MYPROJECT-42```   
 
