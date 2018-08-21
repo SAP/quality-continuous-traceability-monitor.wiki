@@ -482,8 +482,8 @@ New releases introduce new product requirements (and new automated tests). You m
         }
     }    
     ```
-    Note the one product requirements in the `json` formated [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
+    Note that only one product requirement is in the `json` formated [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
     - **/tmp/CTM/reports/ctm_report_1.0.0.html** 
     ![Delivery Traceability Report](assets/images/ctm_examples_deliveryReport.png)  
 
-    Note the one product requirements in the `html` formated [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
+    Note that only one product requirement is in the `html` formated [delivery traceability report](CTM-Guidebook#8-delivery-traceability-report-optional), as we only assigned the product requirement `doergn/sourcecodeRepo#1` to release `1.0.0` in the [delivery mapping file](CTM-Guidebook#5-delivery-mapping-file-optional)
