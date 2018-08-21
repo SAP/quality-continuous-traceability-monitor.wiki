@@ -220,10 +220,10 @@ Ensure to also set the field ```basicAuth``` if you set ```createLinksInBacklogI
 
   **Example:** 
   ```json
-  "testReport": [ {
+  "testReport": [{
     "type": "xunit-xml",
     "local": "/tmp/surefire-reports"
-  } ]   
+  }]   
   ```
 
   - `type` Currently only `xunit-xml` is supported
@@ -275,7 +275,7 @@ You can select the requirements that are relevant for a certain delivery of your
   "jira_keys": [ 
 	"MYJIRAPROJECT-1", 
    	"MYJIRAPROJECT-2", 
-    "MYJIRAPROJECT-3" 
+        "MYJIRAPROJECT-3" 
   ] 
 ```
 
@@ -296,7 +296,7 @@ Have a look at an [example of a delivery mapping file](https://github.com/SAP/qu
 ## 6. Parameters
 
 The following command line paratemers can be pass to CTM.
-Some of the parameters specifiy configuration values which can also be set in the [configuration file](#4-configuration-file). In case a parameter is given via the command line and the [configuration file](#4-configuration-file) the value from the command line will overrule the value from the [configuration file](#4-configuration-file). 
+Some of the parameters specifiy configuration values which can also be set in the [configuration file](#4-configuration-file). In case a parameter is given via the command line and via the [configuration file](#4-configuration-file) the value from the command line will overrule the value from the [configuration file](#4-configuration-file). 
 
  * ```-c <PATH_TO_CONFIG>```: Path to your local [configuration file](#4-configuration-file)  
 
