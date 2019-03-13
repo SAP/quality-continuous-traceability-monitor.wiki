@@ -112,7 +112,7 @@ In order to set the local path to your test result, use the `testReport` setting
 
 The `json` file that configures CTM. The following `json` elements are allowed:
 
-- `github`: In order to point to the right (Enterprise) GitHub, CTM needs the GitHub base URL.  
+- `github`: (**optional**) In order to point to the right (Enterprise) GitHub, CTM needs the GitHub base URL. Optional only for rare use cases e.g. using other source code systems. You might see broken links in reports. Also the [traceability repository](#9-Traceability-Repository) feature will not work.
 
   **Example:**  
   ```json
@@ -131,7 +131,7 @@ The access token is used to create a GitHub release for each configured [deliver
 If set to `true` CTM will add a comment to the GitHub issue (requirement) which links to the corresponding entry in the [traceability repository](#9-traceability-repository)  
 Ensure to also set the field ```access_token``` if you set ```createLinksInBacklogItems``` to ```true```
 
-- `jira`: In order to point to your JIRA project, CTM needs the JIRA base URL. 
+- `jira`: (**optional**) In order to point to your JIRA project, CTM needs the JIRA base URL. 
 
   **Example:**  
   ```json
