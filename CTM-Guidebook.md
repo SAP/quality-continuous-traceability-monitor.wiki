@@ -21,9 +21,9 @@ You can use a comment directly in your test code to connect it with specific req
 **Example:**  
   Mapping requirement `13` from Jira project `MYPROJECT` and issue no. `42` from GitHub repository `myOrg/myRepo` to the following (Python) test method
   ```
-     // Trace(Jira:MYPROJECT-13, GitHub:myOrg/myRepo#42)
+     # Trace(Jira:MYPROJECT-13, GitHub:myOrg/myRepo#42)
      def test_isupper(self):
-        // Test something meaningful here
+        # Test something meaningful here
   ```  
 
 **Supported languages:** 
