@@ -31,6 +31,7 @@ You can use a comment directly in your test code to connect it with specific req
 * **Java**: [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/javaParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedJavaTest.java)
 * **JavaScript:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/jsParser.go)
 * **Python:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/pythonParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedPythonTest.py)
+* **Gauge Specs:** [parser](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/mapping/gaugespecParser.go) - [example](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/examples/codeAnnotationExamples/AnnotatedGaugeSpec.spec)
 
 If you miss your language of choice, please use the [requirement mapping file](#requirement-mapping-file) or write a parser on your own ([we're welcoming pull-requests](https://github.com/SAP/quality-continuous-traceability-monitor/blob/master/CONTRIBUTING.md) :wink:)
 
@@ -205,7 +206,7 @@ Ensure to also set the field ```basicAuth``` if you set ```createLinksInBacklogI
   }]
   ```
 
-  - `language` Either `java`, `javascript` or `python`
+  - `language` Either `gaugespec`, `java`, `javascript` or `python`
   - `local` (**optional**) Local path to your source code. Either `local` or `git` must be given.  
   If `local` is given, CTM will parse the source code from the local source
   - `git` (**optional**) GitHub repository that stores your source code. Either `local` or `git` must be given.  
