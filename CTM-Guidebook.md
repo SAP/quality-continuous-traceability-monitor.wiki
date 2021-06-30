@@ -324,6 +324,11 @@ Some of the parameters specifiy configuration values which can also be set in th
 
   __Example:__ ```-bi GitHub:myOrg/myRepo#5, Jira:MYPROJECT-42```   
 
+- ```-erm``` (**optional**): Export a requirement mapping file, if your [requirement mapping was done via source code annotations](#code-annotations), and you want to have all mappings exported to one [requirement mapping file](#requirement-mapping-file).
+
+  __Example:__ ```-erm```
+
+
 ## 7. Overall Traceability Report 
 
 CTM creates a report which shows the test status of all requirements that have been [annotated in the source code](#code-annotations) or mapped in the the [requirement mapping file](#requirement-mapping-file). The report is generated in two formats `json` and `HTML` and stored in the `outputDir` defined in the [configuration file](#4-configuration-file).  
